@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BookLoop | Trade Your Books</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo" onclick="navigateTo('marketplace')">BookLoop<span>.</span></div>
+
+<nav>
+    <a href="#" class="nav-link active" data-page="marketplace">Marketplace</a>
+    <a href="#" class="nav-link" data-page="bookshelf">My Bookshelf</a>
+    <a href="#" class="nav-link" data-page="offers">Offers</a>
+    <a href="#" class="nav-link" data-page="messages">Messages</a>
+    <a href="#" class="nav-link" data-page="history">Trade History</a>
+    <a href="#" class="nav-link" data-page="wishlist">Wishlist</a>
+</nav>
+
+        <div class="profile">
+    <div class="avatar" id="profileAvatar">Z</div>
+
+    <select id="profileSwitcher" aria-label="Switch profile">
+        <option value="zed">Zed</option>
+        <option value="krystein">Krystein</option>
+    </select>
+</div>
+    </header>
+
+    <main>
+
+        <!-- MARKETPLACE -->
+        <section class="page active" id="marketplace">
+
+            <section class="hero">
+                <div class="hero-content">
+                    <p class="eyebrow">THE READER'S MARKETPLACE</p>
+                    <h1>Your next read<br>might be on <span>someone else's shelf.</span></h1>
+                    <p class="hero-description">
+                        Trade the books you've finished for stories you haven't
+                        discovered yet.
+                    </p>
+
+                    <div class="search-container">
+                        <input type="text" id="searchInput"
+                        placeholder="Search titles, authors, or genres...">
+                        <button id="searchBtn">Search</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="marketplace-content">
+
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">EXPLORE THE COMMUNITY</p>
+                        <h2>Discover books</h2>
+                    </div>
+                    <p class="book-count" id="bookCount"></p>
+                </div>
+<div class="location-filter">
+    <input type="text" id="locationFilter"
+    placeholder="Filter by location (e.g. Batangas City)">
+    <button id="locationFilterBtn">Find nearby books</button>
+    <button id="clearLocationBtn">Clear</button>
+</div>
+                <div class="filters" id="genreFilters">
+                    <button class="filter active" data-genre="All">All books</button>
+                    <button class="filter" data-genre="Fantasy">Fantasy</button>
+                    <button class="filter" data-genre="Romance">Romance</button>
+                    <button class="filter" data-genre="Mystery">Mystery</button>
+                    <button class="filter" data-genre="Fiction">Fiction</button>
+                    <button class="filter" data-genre="Sci-Fi">Sci-Fi</button>  
+                </div>
+
+                <div class="book-grid" id="bookGrid"></div>
+
+                <div class="empty-state" id="emptyState" hidden>
+                    <h3>No books found</h3>
+                    <p>Try searching for another title or genre.</p>
+                </div>
+
+            </section>
+        </section>
+
+        <!-- MY BOOKSHELF -->
+        <section class="page" id="bookshelf">
+
+            <section class="page-header">
+                <p class="eyebrow">YOUR COLLECTION</p>
+                <h1>My Bookshelf</h1>
+                <p>Manage the books you want to trade with other readers.</p>
+            </section>
+
+            <section class="page-content">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My listed books</h2>
+                    </div>
+                    <button class="primary-button" onclick="toggleAddBookForm()">
+                        + Add a book
+                    </button>
+                </div>
+
+                <div class="add-book-form" id="addBookForm" hidden>
+
+                    <h3>List a book for trade</h3>
+
+                    <form id="bookForm">
+
+                        <div class="form-grid">
+
+                            <div class="form-group">
+                                <label for="bookTitle">Book title</label>
+                                <input type="text" id="bookTitle" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bookAuthor">Author</label>
+                                <input type="text" id="bookAuthor" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bookGenre">Genre</label>
+                                <select id="bookGenre" required>
+                                    <option value="">Select genre</option>
+                                    <option>Fantasy</option>
+                                    <option>Romance</option>
+                                    <option>Mystery</option>
+                                    <option>Fiction</option>
+                                    <option>Sci-Fi</option>
+                                    <option>Non-Fiction</option>
+                                    <option>Horror</option>
+                                    <option>Young Adult</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="bookCondition">Condition</label>
+                                <select id="bookCondition" required>
+                                    <option value="">Select condition</option>
+                                    <option>Like New</option>
+                                    <option>Very Good</option>
+                                    <option>Good</option>
+                                    <option>Fair</option>
+                                </select>
+                            </div>
+<div class="form-group full-width">
+    <label for="bookImage">Book cover image URL (optional)</label>
+    <input type="url" id="bookImage"
+    placeholder="https://example.com/book.jpg">
+</div>
+                            <div class="form-group full-width">
+                                <label for="bookLocation">General location (optional)</label>
+                                <input type="text" id="bookLocation"
+                                placeholder="e.g. Batangas City, Batangas">
+                                <small class="form-help">
+                                Share your general area, not your exact home address.
+                                </small>
+                            </div>
+
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="secondary-button"
+                            onclick="toggleAddBookForm()">Cancel</button>
+
+                            <button type="submit" class="primary-button">
+                                List book
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+                <div class="book-grid" id="myBookGrid"></div>
+
+                <div class="empty-state" id="myBooksEmpty">
+                    <h3>Your bookshelf is empty</h3>
+                    <p>List your first book to start trading.</p>
+                </div>
+
+            </section>
+        </section>
+
+
+<!-- OFFERS -->
+<section class="page" id="offers">
+
+    <section class="page-header">
+        <p class="eyebrow">TRADE ACTIVITY</p>
+        <h1>My Offers</h1>
+        <p>Manage the trades you propose and receive.</p>
+    </section>
+
+    <section class="page-content">
+
+        <div class="offer-tabs">
+            <button class="offer-tab active" data-offer-tab="outgoing">
+                Outgoing Offers
+            </button>
+            <button class="offer-tab" data-offer-tab="incoming">
+                Incoming Offers
+            </button>
+        </div>
+
+        <div id="outgoingOffers" class="offer-list"></div>
+
+        <div id="incomingOffers" class="offer-list" hidden></div>
+
+        <div class="empty-state" id="outgoingEmpty">
+            <h3>No outgoing offers</h3>
+            <p>Offers you make to other readers will appear here.</p>
+        </div>
+
+        <div class="empty-state" id="incomingEmpty">
+            <h3>No incoming offers</h3>
+            <p>Offers from other readers for your books will appear here.</p>
+        </div>
+
+    </section>
+
+</section>
+
+
+        <!-- WISHLIST -->
+        <section class="page" id="wishlist">
+
+            <section class="page-header">
+                <p class="eyebrow">YOUR WANTED BOOKS</p>
+                <h1>Wishlist</h1>
+                <p>Keep track of books you want to find and trade for.</p>
+            </section>
+
+            <section class="page-content">
+                <div class="book-grid" id="wishlistGrid"></div>
+
+                <div class="empty-state" id="wishlistEmpty">
+                    <h3>Your wishlist is empty</h3>
+                    <p>Save books from the marketplace to find them later.</p>
+                </div>
+            </section>
+
+        </section>
+<!-- TRADE HISTORY -->
+<section class="page" id="history">
+
+    <section class="page-header">
+        <p class="eyebrow">YOUR PAST TRADES</p>
+        <h1>Trade History</h1>
+        <p>Review the exchanges you've completed on BookLoop.</p>
+    </section>
+
+    <section class="page-content">
+
+        <div id="tradeHistoryList" class="offer-list"></div>
+
+        <div class="empty-state" id="tradeHistoryEmpty">
+            <h3>No completed trades yet</h3>
+            <p>Your completed book exchanges will appear here.</p>
+        </div>
+
+    </section>
+
+</section>
+<!-- MESSAGES -->
+<section class="page" id="messages">
+
+    <section class="page-header">
+        <p class="eyebrow">YOUR CONVERSATIONS</p>
+        <h1>Messages</h1>
+        <p>Connect with readers and arrange your book exchanges.</p>
+    </section>
+
+    <section class="page-content">
+
+        <div class="messages-container">
+
+            <div class="conversation-list" id="conversationList">
+                <div class="messages-placeholder">
+                    <h3>No conversations yet</h3>
+                    <p>Your conversations with other readers will appear here.</p>
+                </div>
+            </div>
+
+            <div class="chat-window" id="chatWindow">
+
+                <div class="chat-empty-state">
+                    <h3>Select a conversation</h3>
+                    <p>Choose a conversation to start messaging.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</section>
+<!-- TRADE OFFER MODAL -->
+<div class="modal-overlay" id="offerModal" hidden>
+
+    <div class="modal">
+
+        <div class="modal-header">
+            <div>
+                <p class="eyebrow">PROPOSE A TRADE</p>
+                <h2 id="offerTargetTitle">Book title</h2>
+            </div>
+
+            <button class="close-modal" onclick="closeOfferModal()">
+                &times;
+            </button>
+        </div>
+
+        <div class="modal-body">
+
+            <div class="target-book-summary" id="targetBookSummary"></div>
+
+            <h3>Select books to offer</h3>
+
+            <p class="form-help">
+                Choose one or more books from your bookshelf.
+            </p>
+
+            <div id="offerBookChoices" class="offer-book-choices"></div>
+
+            <div class="form-group cash-group">
+                <label for="offerCash">Additional cash offer (₱)</label>
+                <input type="number" id="offerCash" min="0" step="1"
+                value="0" placeholder="0">
+            </div>
+
+            <div class="form-group">
+                <label for="offerMessage">Message (optional)</label>
+                <textarea id="offerMessage" rows="3"
+                placeholder="Write a message to the book owner..."></textarea>
+            </div>
+
+            <div class="offer-total-summary" id="offerSummary"></div>
+
+        </div>
+
+        <div class="modal-footer">
+            <button class="secondary-button" onclick="closeOfferModal()">
+                Cancel
+            </button>
+
+            <button class="primary-button" onclick="submitOffer()">
+                Send Offer
+            </button>
+        </div>
+
+    </div>
+
+</div>
+
+    </main>
+
+    <footer>
+        <div class="logo">BookLoop<span>.</span></div>
+        <p>Give books another chapter.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
