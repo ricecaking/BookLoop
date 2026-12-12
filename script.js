@@ -1,4 +1,3 @@
-
 const defaultBooks = [
     { id: 1, title: "The Cruel Prince", author: "Holly Black", genre: "Fantasy", condition: "Good", owner: "Mika", image: "https://covers.openlibrary.org/b/isbn/9780316310277-L.jpg" },
     { id: 2, title: "Six of Crows", author: "Leigh Bardugo", genre: "Fantasy", condition: "Very Good", owner: "Andre", image: "https://covers.openlibrary.org/b/isbn/9781627792127-L.jpg" },
