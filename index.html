@@ -151,9 +151,26 @@
                                 </select>
                             </div>
 <div class="form-group full-width">
-    <label for="bookImage">Book cover image URL (optional)</label>
+    <label for="bookImageFile">Upload book cover image (optional)</label>
+    <input type="file" id="bookImageFile" accept="image/*">
+
+    <small class="form-help">
+        Choose an image from your device. The image will be resized before being saved.
+    </small>
+
+    <div class="book-image-preview" id="bookImagePreviewContainer" hidden>
+        <img id="bookImagePreview" alt="Selected book cover preview">
+    </div>
+</div>
+
+<div class="form-group full-width">
+    <label for="bookImage">Or enter a book cover image URL (optional)</label>
     <input type="url" id="bookImage"
     placeholder="https://example.com/book.jpg">
+
+    <small class="form-help">
+        If you select an image file, it will be used instead of the URL.
+    </small>
 </div>
                             <div class="form-group full-width">
                                 <label for="bookLocation">General location (optional)</label>
