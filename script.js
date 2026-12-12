@@ -422,6 +422,8 @@ filters.forEach(filter => {
 
 // ADD BOOK FORM
 
+// ADD BOOK FORM
+
 function toggleAddBookForm() {
     const form = document.getElementById("addBookForm");
 
@@ -432,32 +434,185 @@ function toggleAddBookForm() {
     }
 }
 
-document.getElementById("bookForm").addEventListener("submit", function(event) {
+// Compress an uploaded image before storing it in localStorage.
+function compressBookImage(file) {
+    return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith("image/")) {
+            reject(new Error("Please select a valid image file."));
+            return;
+        }
+
+        const reader = new FileReader();
+
+        reader.onerror = () => reject(
+            new Error("The selected image could not be read.")
+        );
+
+        reader.onload = () => {
+            const image = new Image();
+
+            image.onerror = () => reject(
+                new Error("The selected image could not be loaded.")
+            );
+
+            image.onload = () => {
+                const maxDimension = 900;
+
+                const scale = Math.min(
+                    1,
+                    maxDimension / Math.max(image.width, image.height)
+                );
+
+                const canvas = document.createElement("canvas");
+
+                canvas.width = Math.max(1, Math.round(image.width * scale));
+                canvas.height = Math.max(1, Math.round(image.height * scale));
+
+                const context = canvas.getContext("2d");
+
+                context.fillStyle = "#ffffff";
+                context.fillRect(0, 0, canvas.width, canvas.height);
+
+                context.drawImage(
+                    image,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                let quality = 0.78;
+
+                let compressedImage = canvas.toDataURL(
+                    "image/jpeg",
+                    quality
+                );
+
+                while (compressedImage.length > 400000 && quality > 0.4) {
+                    quality -= 0.08;
+
+                    compressedImage = canvas.toDataURL(
+                        "image/jpeg",
+                        quality
+                    );
+                }
+
+                resolve(compressedImage);
+            };
+
+            image.src = reader.result;
+        };
+
+        reader.readAsDataURL(file);
+    });
+}
+
+// Show a preview when an image file is selected.
+const bookImageFileInput = document.getElementById("bookImageFile");
+
+const bookImagePreviewContainer = document.getElementById(
+    "bookImagePreviewContainer"
+);
+
+const bookImagePreview = document.getElementById("bookImagePreview");
+
+let bookImagePreviewURL = null;
+
+bookImageFileInput.addEventListener("change", function() {
+    const file = this.files[0];
+
+    if (bookImagePreviewURL) {
+        URL.revokeObjectURL(bookImagePreviewURL);
+        bookImagePreviewURL = null;
+    }
+
+    if (!file) {
+        bookImagePreviewContainer.hidden = true;
+        bookImagePreview.removeAttribute("src");
+        return;
+    }
+
+    if (!file.type.startsWith("image/")) {
+        alert("Please choose an image file.");
+
+        this.value = "";
+
+        bookImagePreviewContainer.hidden = true;
+        return;
+    }
+
+    bookImagePreviewURL = URL.createObjectURL(file);
+
+    bookImagePreview.src = bookImagePreviewURL;
+
+    bookImagePreviewContainer.hidden = false;
+});
+
+// Submit the Add Book form.
+document.getElementById("bookForm").addEventListener("submit", async function(event) {
     event.preventDefault();
 
-const newBook = {
-    id: Date.now(),
-    title: document.getElementById("bookTitle").value.trim(),
-    author: document.getElementById("bookAuthor").value.trim(),
-    genre: document.getElementById("bookGenre").value,
-    condition: document.getElementById("bookCondition").value,
-    owner: getProfileName(),
-    image: document.getElementById("bookImage").value.trim(),
-    location: document.getElementById("bookLocation").value.trim()
-};
+    const submitButton = this.querySelector('button[type="submit"]');
 
-    myBooks.push(newBook);
-    books.unshift(newBook);
+    submitButton.disabled = true;
 
-    saveData();
+    try {
+        const selectedImage = bookImageFileInput.files[0];
 
-    this.reset();
-    document.getElementById("addBookForm").hidden = true;
+        const imageValue = selectedImage
+            ? await compressBookImage(selectedImage)
+            : document.getElementById("bookImage").value.trim();
 
-    renderMyBooks();
-    renderBooks();
+        const newBook = {
+            id: Date.now(),
+            title: document.getElementById("bookTitle").value.trim(),
+            author: document.getElementById("bookAuthor").value.trim(),
+            genre: document.getElementById("bookGenre").value,
+            condition: document.getElementById("bookCondition").value,
+            owner: getProfileName(),
+            image: imageValue,
+            location: document.getElementById("bookLocation").value.trim()
+        };
 
-    alert("Your book has been listed!");
+        myBooks.push(newBook);
+        books.unshift(newBook);
+
+        try {
+            saveData();
+        } catch (storageError) {
+            myBooks = myBooks.filter(book => book.id !== newBook.id);
+
+            books = books.filter(book => book.id !== newBook.id);
+
+            throw new Error(
+                "Your browser may be running low on website storage. Try a smaller image or remove some old listings."
+            );
+        }
+
+        this.reset();
+
+        if (bookImagePreviewURL) {
+            URL.revokeObjectURL(bookImagePreviewURL);
+            bookImagePreviewURL = null;
+        }
+
+        bookImagePreviewContainer.hidden = true;
+
+        bookImagePreview.removeAttribute("src");
+
+        document.getElementById("addBookForm").hidden = true;
+
+        renderMyBooks();
+        renderBooks();
+
+        alert("Your book has been listed!");
+
+    } catch (error) {
+        alert(error.message || "The book could not be listed. Please try again.");
+
+    } finally {
+        submitButton.disabled = false;
+    }
 });
 
 // MY BOOKSHELF
