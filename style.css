@@ -1393,3 +1393,30 @@ footer p {
     background: #f8eaea;
     opacity: 1;
 }
+/* BOOK IMAGE UPLOAD PREVIEW */
+
+.book-image-preview {
+    margin-top: 8px;
+    padding: 12px;
+    width: fit-content;
+    max-width: 100%;
+    background: #faf9f6;
+    border: 1px solid #eae8e2;
+    border-radius: 8px;
+}
+
+.book-image-preview img {
+    display: block;
+    width: 120px;
+    height: 160px;
+    max-width: 100%;
+    object-fit: contain;
+    border-radius: 4px;
+}
+
+#bookImageFile {
+    padding: 10px;
+    border: 1px dashed #c9cfc3;
+    border-radius: 7px;
+    background: #faf9f6;
+}
