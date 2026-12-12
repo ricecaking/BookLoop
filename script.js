@@ -248,6 +248,11 @@ function safeImage(url) {
 
     if (!url) return fallback;
 
+    // Allow uploaded images, which are stored as base64 data URLs.
+    if (/^data:image\/(jpeg|jpg|png|gif|webp);base64,[A-Za-z0-9+\/=]+$/i.test(url)) {
+        return url;
+    }
+
     try {
         const parsed = new URL(url);
 
